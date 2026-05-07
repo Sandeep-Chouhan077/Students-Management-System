@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Students List</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+	crossorigin="anonymous">
+</head>
+<body>
+	<nav class="navbar navbar-expand-md bg-dark navbar-dark">
+		<!--Brand-->
+		<a class="navbar-brand" href="#" style="margin-left:2rem;">Student Management System</a>
+
+		<!--Toggler/collapsibe Button -->
+		<button class="navbar-toggler" type="button" data-toggle="collapse"
+			data-target="#collapsibleNavbar">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+
+		<!-- Navbar links -->
+		<div class="collapse navbar-collapse" id="collapsibleNavbar">
+
+			<ul class="navbar-nav">
+
+				<li class="nav-item"><a class="nav-link" th:href="@{/students}">Student
+						Management</a></li>
+			</ul>
+
+			<!--<ul class="navbar-nav">
+				<li class="nav-item"><a class="nav-link" th:href="@{students}">Student
+						Management</a></li>
+
+			</ul> -->
+
+		</div>
+
+	</nav>
+
+	<div class="container">
+
+		<div class="row">
+
+			<div class="co]-lg-6 col-md-6 col-sm-6 container justify-content-center card" style="margin-top:2rem; height:50vh">
+				<div class="text-center" style="font-size: 30px; font-weight:bold; ">Create New
+					Student</div>
+				<div class="card-body"></div>
+				<div >
+				<form th:action="@{/students}" th:object="${student}" method="post"  >
+
+					<div class="form-group" >
+						<label>Student First Name</label> <input type="text"
+							name="firstName" class=" form-control"
+							placeholder="Enter Student FirstName">
+
+					</div>
+
+					<div class="form-group">
+						<label>Student last Name</label> <input type="text"
+							name="lastName" class=" form-control"
+							placeholder="Enter Student lastName">
+
+					</div>
+
+					<div class="form-group">
+						<label>Student Email </label> <input type="text" name="email"
+							class=" form-control" placeholder="Enter Student email">
+
+					</div>
+					</div>
+
+					<div class="box-footer" style="align-item:center; content-align:center; margin-top:1rem; margin-bottom:1rem; text-align:center;">
+
+						<button type="submit" class="btn btn-primary" >Submit</button>
+
+					</div>
+
+				</form>
+
+			</div>
+		</div>
+	</div>
+</body>
+</html>
